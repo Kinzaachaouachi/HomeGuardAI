@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "author": "HomeGuard AI",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": 330, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "green",
+      "top": 350,
+      "left": 205,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "orange",
+      "top": 350,
+      "left": 270,
+      "attrs": { "color": "orange" }
+    },
+    { "type": "wokwi-led", "id": "red", "top": 350, "left": 335, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 375,
+      "left": 110,
+      "rotate": 90,
+      "attrs": { "value": "330" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 405,
+      "left": 110,
+      "rotate": 90,
+      "attrs": { "value": "330" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 435,
+      "left": 110,
+      "rotate": 90,
+      "attrs": { "value": "330" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 465,
+      "left": 110,
+      "rotate": 90,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r5",
+      "top": 495,
+      "left": 110,
+      "rotate": 90,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "yes",
+      "top": 250,
+      "left": 10,
+      "attrs": { "color": "green", "label": "CAMERA" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "no",
+      "top": 250,
+      "left": 110,
+      "attrs": { "color": "red", "label": "INVITE" }
+    },
+    { "type": "wokwi-servo", "id": "servo", "top": -2, "left": 345.6, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzz",
+      "top": 150,
+      "left": 370,
+      "attrs": { "volume": "0.3" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -170,
+      "left": 350,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "uno:2", "bb1:1t.a", "green", [] ],
+    [ "r1:1", "bb1:1t.b", "green", [ "$bb" ] ],
+    [ "r1:2", "bb1:2t.a", "green", [ "$bb" ] ],
+    [ "green:A", "bb1:2t.b", "green", [ "$bb" ] ],
+    [ "green:C", "bb1:bn.3", "black", [] ],
+    [ "uno:3", "bb1:4t.a", "orange", [] ],
+    [ "r2:1", "bb1:4t.b", "orange", [ "$bb" ] ],
+    [ "r2:2", "bb1:5t.a", "orange", [ "$bb" ] ],
+    [ "orange:A", "bb1:5t.b", "orange", [ "$bb" ] ],
+    [ "orange:C", "bb1:bn.6", "black", [] ],
+    [ "uno:4", "bb1:7t.a", "purple", [] ],
+    [ "r3:1", "bb1:7t.b", "purple", [ "$bb" ] ],
+    [ "r3:2", "bb1:8t.a", "purple", [ "$bb" ] ],
+    [ "red:A", "bb1:8t.b", "purple", [ "$bb" ] ],
+    [ "red:C", "bb1:bn.9", "black", [] ],
+    [ "uno:5V", "bb1:bp.1", "red", [] ],
+    [ "uno:GND.1", "bb1:bn.1", "black", [] ],
+    [ "bb1:bp.18", "yes:1.l", "red", [] ],
+    [ "yes:2.l", "bb1:10t.a", "blue", [] ],
+    [ "uno:5", "bb1:10t.b", "blue", [] ],
+    [ "r4:1", "bb1:10t.c", "blue", [ "$bb" ] ],
+    [ "r4:2", "bb1:bn.12", "black", [] ],
+    [ "bb1:bp.21", "no:1.l", "red", [] ],
+    [ "no:2.l", "bb1:13t.a", "yellow", [] ],
+    [ "uno:6", "bb1:13t.b", "yellow", [] ],
+    [ "r5:1", "bb1:13t.c", "yellow", [ "$bb" ] ],
+    [ "r5:2", "bb1:bn.15", "black", [] ],
+    [ "servo:PWM", "uno:9", "orange", [] ],
+    [ "servo:V+", "bb1:bp.13", "red", [] ],
+    [ "servo:GND", "bb1:bn.27", "black", [] ],
+    [ "buzz:1", "bb1:bn.30", "black", [] ],
+    [ "buzz:2", "uno:8", "purple", [] ],
+    [ "lcd:GND", "bb1:bn.18", "black", [] ],
+    [ "lcd:VCC", "bb1:bp.4", "red", [] ],
+    [ "lcd:SDA", "uno:A4", "green", [] ],
+    [ "lcd:SCL", "uno:A5", "yellow", [] ]
+  ],
+  "dependencies": {}
+}
